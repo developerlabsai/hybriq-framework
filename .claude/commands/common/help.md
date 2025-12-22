@@ -57,11 +57,24 @@ If `$ARGUMENTS` contains a command name, show detailed help for that command.
 ║                                                                   ║
 ╠══════════════════════════════════════════════════════════════════╣
 ║                                                                   ║
+║  QA / POST-DEVELOPMENT                                            ║
+║  ─────────────────────────────────────────────────────────────── ║
+║  /qa-audit          Full QA audit (code, security, tests, a11y)   ║
+║  /qa-security       Deep OWASP Top 10 security analysis           ║
+║  /qa-tests          Test coverage analysis & generation           ║
+║  /qa-fix            Auto-fix issues where safe                    ║
+║                                                                   ║
+║  Usage: Run after development for quality assessment.             ║
+║                                                                   ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                   ║
 ║  EXAMPLES                                                         ║
 ║  ─────────────────────────────────────────────────────────────── ║
 ║  /shape-section auth          Shape the "auth" section            ║
 ║  /write-spec dashboard        Write spec for "dashboard"          ║
 ║  /implement settings task-2   Implement task group 2 in settings  ║
+║  /qa-audit                    Run full QA audit                   ║
+║  /qa-tests --generate         Generate missing tests              ║
 ║  /help implement              Get detailed help for /implement    ║
 ║                                                                   ║
 ╚══════════════════════════════════════════════════════════════════╝

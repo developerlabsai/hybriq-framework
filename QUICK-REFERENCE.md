@@ -95,6 +95,15 @@ Step 6 → /validate            Verify compliance
 | `/remediate` | `[name]` | Fix identified issues |
 | `/validate` | `[name?]` | Validate compliance |
 
+### QA / Post-Development Commands
+
+| Command | Args | Description |
+|---------|------|-------------|
+| `/qa-audit` | - | Full QA audit (code, security, tests, a11y) |
+| `/qa-security` | - | Deep OWASP Top 10 security analysis |
+| `/qa-tests` | `[--generate]` | Test coverage analysis & generation |
+| `/qa-fix` | `[--category] [--priority]` | Auto-fix issues where safe |
+
 ### Utility Commands
 
 | Command | Description |
@@ -104,6 +113,26 @@ Step 6 → /validate            Verify compliance
 | `/next` | Suggest next action |
 | `/help` | Show command help |
 | `/help [cmd]` | Help for specific command |
+
+---
+
+## QA Workflow (Post-Development)
+
+```
+After Development → /qa-audit         Comprehensive quality assessment
+                      │
+                      ▼
+                   /qa-security       Deep security analysis (OWASP Top 10)
+                      │
+                      ▼
+                   /qa-tests          Coverage analysis & test generation
+                      │
+                      ▼
+                   /qa-fix            Auto-fix safe issues
+                      │
+                      ▼
+                   Review & Ship
+```
 
 ---
 

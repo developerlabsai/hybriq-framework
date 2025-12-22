@@ -71,13 +71,20 @@ Type `/start` to begin. The framework will guide you through the entire process.
 | 5 | `/remediate [name]` | Fix identified issues |
 | 6 | `/validate [name]` | Verify compliance |
 
+### QA / Post-Development
+| Command | What It Does |
+|---------|--------------|
+| `/qa-audit` | Full QA audit (code, security, tests, accessibility) |
+| `/qa-security` | Deep OWASP Top 10 security analysis |
+| `/qa-tests` | Test coverage analysis & generation |
+| `/qa-fix` | Auto-fix issues where safe |
+
 ### Utility Commands
 | Command | Description |
 |---------|-------------|
 | `/status` | Show current progress and state |
 | `/next` | Suggest and execute next action |
 | `/help` | Show all commands with descriptions |
-| `/dashboard` | Visual progress dashboard |
 
 ---
 
