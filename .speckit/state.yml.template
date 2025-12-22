@@ -1,0 +1,86 @@
+# SpecKit Framework State File
+# This file tracks your progress through the development workflow
+
+version: 1.0.0
+project_name: ""          # Set by /new-project or /analyze-project
+description: ""           # Brief project description
+created_at: ""            # ISO timestamp
+updated_at: ""            # ISO timestamp
+
+# Workflow type: "new-project" or "existing-project"
+workflow: ""
+
+# Current phase in the workflow
+# New project: initialized → product_planning → design_system → section_specification → implementation → verification
+# Existing: analyzed → sections_mapped → specifications → gaps_identified → remediation → validation
+current_phase: ""
+
+# Phase completion tracking
+phases:
+  # New Project Phases
+  initialized:
+    status: pending       # pending | in_progress | completed
+    completed_at: null
+
+  product_planning:
+    status: pending
+    completed_at: null
+    artifacts: []         # List of created files
+
+  design_system:
+    status: pending
+    completed_at: null
+    artifacts: []
+
+  section_specification:
+    status: pending
+    sections: {}          # Per-section tracking
+
+  # Existing Project Phases
+  analyzed:
+    status: pending
+    completed_at: null
+
+  sections_mapped:
+    status: pending
+    completed_at: null
+
+  gaps_identified:
+    status: pending
+    completed_at: null
+
+  remediation:
+    status: pending
+    completed_at: null
+
+  validation:
+    status: pending
+    completed_at: null
+
+# Section-level tracking
+# Each section can be in: pending | shaping | spec_written | tasks_created | implementing | implemented | verified
+sections:
+  # example:
+  # auth:
+  #   status: verified
+  #   spec: specs/sections/auth/spec.md
+  #   tasks: specs/sections/auth/tasks.md
+  #   verified_at: "2025-01-20T14:30:00Z"
+
+# Currently active section being worked on
+active_section: null
+
+# Currently active task group within the active section
+active_task_group: null
+
+# Technology stack (detected or specified)
+tech_stack:
+  frontend: null
+  backend: null
+  database: null
+  styling: null
+
+# Beads integration
+beads:
+  initialized: false
+  open_issues: 0

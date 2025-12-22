@@ -1,0 +1,28 @@
+{
+  "name": "@hybriq/speckit-framework",
+  "version": "1.0.0",
+  "description": "Specification-Driven Development Framework for AI-Assisted Software Engineering",
+  "main": "scripts/init.js",
+  "bin": {
+    "speckit-init": "./scripts/init.js"
+  },
+  "scripts": {
+    "init": "node scripts/init.js"
+  },
+  "keywords": [
+    "speckit",
+    "specification-driven",
+    "ai-assisted",
+    "claude-code",
+    "development-framework"
+  ],
+  "author": "Hybriq",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hybriq/speckit-framework"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
