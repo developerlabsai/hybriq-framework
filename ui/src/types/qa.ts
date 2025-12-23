@@ -1,4 +1,4 @@
-// QA Types for SpecKit UI
+// QA Types for HybrIQ Framework UI
 
 export type Grade = 'A' | 'B' | 'C' | 'D' | 'F'
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info'

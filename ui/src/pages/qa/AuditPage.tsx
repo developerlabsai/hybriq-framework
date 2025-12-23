@@ -1,18 +1,59 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { ScoreCard } from '@/components/shared/ScoreCard'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { mockAuditReport } from '@/mock/qaData'
+import { Badge } from '@/components/ui/badge'
+import { useToast } from '@/components/ui/toast'
 import { useMockMode } from '@/stores/projectStore'
-import { AlertTriangle, AlertCircle, Info, ChevronRight } from 'lucide-react'
+import { dataService } from '@/services/dataService'
+import type { AuditReport } from '@/types/qa'
+import { AlertTriangle, AlertCircle, Info, ChevronRight, Loader2, RefreshCw } from 'lucide-react'
 
 export function AuditPage() {
   const navigate = useNavigate()
   const isMock = useMockMode()
+  const { success } = useToast()
+  const [report, setReport] = useState<AuditReport | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
 
-  // Use mock data or real data based on mode
-  const report = isMock ? mockAuditReport : mockAuditReport // TODO: Replace with real data loader
+  useEffect(() => {
+    dataService.setMode(isMock)
+    loadReport()
+  }, [isMock])
+
+  async function loadReport() {
+    setLoading(true)
+    try {
+      const data = await dataService.getAuditReport()
+      setReport(data)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function handleRefresh() {
+    setRefreshing(true)
+    try {
+      await dataService.runQAAudit()
+      await loadReport()
+      success('Audit Complete', 'Quality audit has been refreshed')
+    } finally {
+      setRefreshing(false)
+    }
+  }
+
+  if (loading || !report) {
+    return (
+      <AppLayout>
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="w-8 h-8 animate-spin text-stone-400" />
+        </div>
+      </AppLayout>
+    )
+  }
 
   return (
     <AppLayout>
@@ -27,12 +68,30 @@ export function AuditPage() {
               Comprehensive quality assessment of your codebase
             </p>
           </div>
-          <div className="text-right">
-            <div className="text-4xl font-bold text-stone-900 dark:text-stone-100">
-              {report.overallScore}/100
-            </div>
-            <div className="text-lg font-semibold text-lime-600 dark:text-lime-500">
-              Grade: {report.overallGrade}
+          <div className="flex items-center gap-4">
+            <Badge variant={isMock ? 'warning' : 'success'}>
+              {isMock ? 'Mock Mode' : 'Live Mode'}
+            </Badge>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleRefresh}
+              disabled={refreshing}
+            >
+              {refreshing ? (
+                <Loader2 className="w-4 h-4 animate-spin mr-2" />
+              ) : (
+                <RefreshCw className="w-4 h-4 mr-2" />
+              )}
+              Run Audit
+            </Button>
+            <div className="text-right">
+              <div className="text-4xl font-bold text-stone-900 dark:text-stone-100">
+                {report.overallScore}/100
+              </div>
+              <div className="text-lg font-semibold text-lime-600 dark:text-lime-500">
+                Grade: {report.overallGrade}
+              </div>
             </div>
           </div>
         </div>

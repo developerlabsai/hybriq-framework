@@ -38,7 +38,7 @@ export const useProjectStore = create<ProjectState>()(
       reset: () => set(initialState),
     }),
     {
-      name: 'speckit-project',
+      name: 'hybriq-project',
     }
   )
 )

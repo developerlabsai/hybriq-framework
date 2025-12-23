@@ -1,14 +1,53 @@
+import { useState, useEffect } from 'react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ProgressBar } from '@/components/shared/ProgressBar'
-import { mockTestReport } from '@/mock/qaData'
 import { useMockMode } from '@/stores/projectStore'
-import { FileX, Wand2 } from 'lucide-react'
+import { dataService } from '@/services/dataService'
+import type { TestReport } from '@/types/qa'
+import { FileX, Wand2, Loader2, RefreshCw } from 'lucide-react'
 
 export function TestsPage() {
   const isMock = useMockMode()
-  const report = isMock ? mockTestReport : mockTestReport
+  const [report, setReport] = useState<TestReport | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [generating, setGenerating] = useState(false)
+
+  useEffect(() => {
+    dataService.setMode(isMock)
+    loadReport()
+  }, [isMock])
+
+  async function loadReport() {
+    setLoading(true)
+    try {
+      const data = await dataService.getTestReport()
+      setReport(data)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function handleGenerateTests() {
+    setGenerating(true)
+    try {
+      await dataService.generateTests()
+      await loadReport()
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  if (loading || !report) {
+    return (
+      <AppLayout>
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="w-8 h-8 animate-spin text-stone-400" />
+        </div>
+      </AppLayout>
+    )
+  }
 
   const coverageGap = report.targetCoverage - report.overallCoverage
 
@@ -38,7 +77,18 @@ export function TestsPage() {
         {/* Coverage by area */}
         <Card>
           <CardHeader>
-            <CardTitle>Coverage by Directory</CardTitle>
+            <div className="flex items-center justify-between">
+              <CardTitle>Coverage by Directory</CardTitle>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={loadReport}
+                disabled={loading}
+              >
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Refresh
+              </Button>
+            </div>
           </CardHeader>
           <CardContent className="space-y-4">
             {report.coverageByArea.map((area) => (
@@ -61,17 +111,23 @@ export function TestsPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-2">
-              {report.untestedFiles.map((file) => (
-                <li
-                  key={file}
-                  className="flex items-center gap-2 text-sm font-mono text-stone-600 dark:text-stone-400"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  {file}
-                </li>
-              ))}
-            </ul>
+            {report.untestedFiles.length === 0 ? (
+              <p className="text-sm text-stone-500 text-center py-4">
+                All files have test coverage!
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {report.untestedFiles.map((file) => (
+                  <li
+                    key={file}
+                    className="flex items-center gap-2 text-sm font-mono text-stone-600 dark:text-stone-400"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                    {file}
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
 
@@ -99,9 +155,18 @@ export function TestsPage() {
         </Card>
 
         {/* Generate tests button */}
-        <Button className="w-full gap-2" size="lg">
-          <Wand2 className="w-4 h-4" />
-          Generate Missing Tests
+        <Button
+          className="w-full gap-2"
+          size="lg"
+          onClick={handleGenerateTests}
+          disabled={generating || report.untestedFiles.length === 0}
+        >
+          {generating ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <Wand2 className="w-4 h-4" />
+          )}
+          {generating ? 'Generating Tests...' : 'Generate Missing Tests'}
         </Button>
       </div>
     </AppLayout>

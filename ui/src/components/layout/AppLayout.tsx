@@ -67,7 +67,7 @@ export function AppLayout({
                   <Layers className="w-4 h-4 text-white dark:text-stone-900" strokeWidth={1.5} />
                 </div>
                 <span className="text-sm font-semibold text-stone-900 dark:text-stone-100 hidden sm:inline">
-                  SpecKit
+                  HybrIQ
                 </span>
               </div>
 
@@ -95,18 +95,13 @@ export function AppLayout({
 
       {/* Footer */}
       <footer className="py-8 flex justify-center">
-        <a
-          href="https://github.com/your-repo/speckit-ui"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-400 transition-colors group"
-        >
+        <div className="flex items-center gap-2 text-stone-400 dark:text-stone-500">
           <span className="text-xs">Powered by</span>
-          <div className="w-5 h-5 rounded bg-stone-300 dark:bg-stone-600 flex items-center justify-center transition-colors group-hover:bg-stone-400 dark:group-hover:bg-stone-500">
+          <div className="w-5 h-5 rounded bg-stone-300 dark:bg-stone-600 flex items-center justify-center">
             <Layers className="w-3 h-3 text-stone-100 dark:text-stone-900" strokeWidth={1.5} />
           </div>
-          <span className="text-xs font-medium">SpecKit UI</span>
-        </a>
+          <span className="text-xs font-medium">HybrIQ Framework</span>
+        </div>
       </footer>
     </div>
   )

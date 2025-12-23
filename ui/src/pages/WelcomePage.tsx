@@ -18,10 +18,10 @@ export function WelcomePage() {
             </div>
             <div>
               <h1 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
-                SpecKit
+                HybrIQ
               </h1>
               <p className="text-xs text-stone-500 dark:text-stone-400">
-                Specification-Driven Development
+                AI-Powered Development Framework
               </p>
             </div>
           </div>
@@ -38,10 +38,10 @@ export function WelcomePage() {
           {/* Hero */}
           <div className="text-center space-y-3">
             <h2 className="text-3xl font-semibold text-stone-900 dark:text-stone-100">
-              Welcome to SpecKit
+              Welcome to HybrIQ Framework
             </h2>
             <p className="text-lg text-stone-600 dark:text-stone-400 max-w-xl mx-auto">
-              Choose your workflow to get started with specification-driven development.
+              Choose your workflow to get started with AI-powered specification-driven development.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export function WelcomePage() {
           <div className="w-5 h-5 rounded bg-stone-300 dark:bg-stone-600 flex items-center justify-center">
             <Layers className="w-3 h-3 text-stone-100 dark:text-stone-900" strokeWidth={1.5} />
           </div>
-          <span className="text-xs font-medium">SpecKit UI</span>
+          <span className="text-xs font-medium">HybrIQ Framework</span>
         </div>
       </footer>
     </div>

@@ -1,4 +1,4 @@
-// Workflow types for SpecKit UI
+// Workflow types for HybrIQ Framework UI
 
 export type WorkflowType = 'new' | 'existing' | 'qa'
 
@@ -40,6 +40,7 @@ export const QA_PHASES: Phase[] = [
   { id: 'security', title: 'Security', path: '/qa/security' },
   { id: 'tests', title: 'Tests', path: '/qa/tests' },
   { id: 'fix', title: 'Fix', path: '/qa/fix' },
+  { id: 'feedback', title: 'Feedback', path: '/qa/feedback' },
 ]
 
 export const WORKFLOW_CONFIGS: Record<WorkflowType, WorkflowConfig> = {

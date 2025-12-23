@@ -1,13 +1,43 @@
+import { useState, useEffect } from 'react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { mockSecurityReport } from '@/mock/qaData'
+import { Button } from '@/components/ui/button'
 import { useMockMode } from '@/stores/projectStore'
-import { Check, AlertTriangle, X } from 'lucide-react'
+import { dataService } from '@/services/dataService'
+import type { SecurityReport } from '@/types/qa'
+import { Check, AlertTriangle, X, Loader2, RefreshCw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function SecurityPage() {
   const isMock = useMockMode()
-  const report = isMock ? mockSecurityReport : mockSecurityReport
+  const [report, setReport] = useState<SecurityReport | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
+
+  useEffect(() => {
+    dataService.setMode(isMock)
+    loadReport()
+  }, [isMock])
+
+  async function loadReport() {
+    setLoading(true)
+    try {
+      const data = await dataService.getSecurityReport()
+      setReport(data)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function handleRefresh() {
+    setRefreshing(true)
+    try {
+      await dataService.runSecurityAudit()
+      await loadReport()
+    } finally {
+      setRefreshing(false)
+    }
+  }
 
   const getStatusIcon = (status: 'pass' | 'warning' | 'fail') => {
     switch (status) {
@@ -31,17 +61,42 @@ export function SecurityPage() {
     }
   }
 
+  if (loading || !report) {
+    return (
+      <AppLayout>
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="w-8 h-8 animate-spin text-stone-400" />
+        </div>
+      </AppLayout>
+    )
+  }
+
   return (
     <AppLayout>
       <div className="space-y-8">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-semibold text-stone-900 dark:text-stone-100">
-            Security Audit
-          </h1>
-          <p className="text-stone-600 dark:text-stone-400 mt-1">
-            OWASP Top 10 (2021) compliance analysis
-          </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold text-stone-900 dark:text-stone-100">
+              Security Audit
+            </h1>
+            <p className="text-stone-600 dark:text-stone-400 mt-1">
+              OWASP Top 10 (2021) compliance analysis
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRefresh}
+            disabled={refreshing}
+          >
+            {refreshing ? (
+              <Loader2 className="w-4 h-4 animate-spin mr-2" />
+            ) : (
+              <RefreshCw className="w-4 h-4 mr-2" />
+            )}
+            Run Audit
+          </Button>
         </div>
 
         {/* Risk summary */}

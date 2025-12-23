@@ -1,23 +1,49 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { Loader2 } from 'lucide-react'
 
-// Pages
+// Loading fallback component
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center h-screen">
+      <Loader2 className="w-8 h-8 animate-spin text-stone-400" />
+    </div>
+  )
+}
+
+// Helper to wrap lazy components with Suspense
+function withSuspense(Component: React.LazyExoticComponent<React.ComponentType>) {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Component />
+    </Suspense>
+  )
+}
+
+// Welcome page (not lazy - it's the landing page)
 import { WelcomePage } from '@/pages/WelcomePage'
 
-// New Project pages
-import { ProductPage } from '@/pages/new/ProductPage'
-import { DesignSystemPage } from '@/pages/new/DesignSystemPage'
-import { SectionsPage } from '@/pages/new/SectionsPage'
-import { SectionDetailPage } from '@/pages/new/SectionDetailPage'
+// Lazy load all other pages for code splitting
+const ProductPage = lazy(() => import('@/pages/new/ProductPage').then(m => ({ default: m.ProductPage })))
+const DesignSystemPage = lazy(() => import('@/pages/new/DesignSystemPage').then(m => ({ default: m.DesignSystemPage })))
+const SectionsPage = lazy(() => import('@/pages/new/SectionsPage').then(m => ({ default: m.SectionsPage })))
+const SectionDetailPage = lazy(() => import('@/pages/new/SectionDetailPage').then(m => ({ default: m.SectionDetailPage })))
+const ScreenDesignPage = lazy(() => import('@/pages/new/ScreenDesignPage').then(m => ({ default: m.ScreenDesignPage })))
+const ScreenDesignFullscreen = lazy(() => import('@/pages/new/ScreenDesignPage').then(m => ({ default: m.ScreenDesignFullscreen })))
+const ExportPage = lazy(() => import('@/pages/new/ExportPage').then(m => ({ default: m.ExportPage })))
 
-// QA pages
-import { AuditPage } from '@/pages/qa/AuditPage'
-import { SecurityPage } from '@/pages/qa/SecurityPage'
-import { TestsPage } from '@/pages/qa/TestsPage'
-import { FixPage } from '@/pages/qa/FixPage'
+const AuditPage = lazy(() => import('@/pages/qa/AuditPage').then(m => ({ default: m.AuditPage })))
+const SecurityPage = lazy(() => import('@/pages/qa/SecurityPage').then(m => ({ default: m.SecurityPage })))
+const TestsPage = lazy(() => import('@/pages/qa/TestsPage').then(m => ({ default: m.TestsPage })))
+const FixPage = lazy(() => import('@/pages/qa/FixPage').then(m => ({ default: m.FixPage })))
+const FeedbackPage = lazy(() => import('@/pages/qa/FeedbackPage').then(m => ({ default: m.FeedbackPage })))
 
-// Existing Project pages
-import { AnalysisPage } from '@/pages/existing/AnalysisPage'
-import { MappingPage } from '@/pages/existing/MappingPage'
+const AnalysisPage = lazy(() => import('@/pages/existing/AnalysisPage').then(m => ({ default: m.AnalysisPage })))
+const MappingPage = lazy(() => import('@/pages/existing/MappingPage').then(m => ({ default: m.MappingPage })))
+const SpecsPage = lazy(() => import('@/pages/existing/SpecsPage').then(m => ({ default: m.SpecsPage })))
+const GapsPage = lazy(() => import('@/pages/existing/GapsPage').then(m => ({ default: m.GapsPage })))
+const RemediatePage = lazy(() => import('@/pages/existing/RemediatePage').then(m => ({ default: m.RemediatePage })))
+const ValidatePage = lazy(() => import('@/pages/existing/ValidatePage').then(m => ({ default: m.ValidatePage })))
 
 export const router = createBrowserRouter([
   // Welcome / Home
@@ -29,46 +55,78 @@ export const router = createBrowserRouter([
   // New Project Workflow
   {
     path: '/new/product',
-    element: <ProductPage />,
+    element: withSuspense(ProductPage),
   },
   {
     path: '/new/design-system',
-    element: <DesignSystemPage />,
+    element: withSuspense(DesignSystemPage),
   },
   {
     path: '/new/sections',
-    element: <SectionsPage />,
+    element: withSuspense(SectionsPage),
   },
   {
     path: '/new/sections/:sectionId',
-    element: <SectionDetailPage />,
+    element: withSuspense(SectionDetailPage),
+  },
+  {
+    path: '/new/sections/:sectionId/screen-designs/:screenDesignName',
+    element: withSuspense(ScreenDesignPage),
+  },
+  {
+    path: '/new/sections/:sectionId/screen-designs/:screenDesignName/fullscreen',
+    element: withSuspense(ScreenDesignFullscreen),
+  },
+  {
+    path: '/new/export',
+    element: withSuspense(ExportPage),
   },
 
   // QA Workflow
   {
     path: '/qa/audit',
-    element: <AuditPage />,
+    element: withSuspense(AuditPage),
   },
   {
     path: '/qa/security',
-    element: <SecurityPage />,
+    element: withSuspense(SecurityPage),
   },
   {
     path: '/qa/tests',
-    element: <TestsPage />,
+    element: withSuspense(TestsPage),
   },
   {
     path: '/qa/fix',
-    element: <FixPage />,
+    element: withSuspense(FixPage),
+  },
+  {
+    path: '/qa/feedback',
+    element: withSuspense(FeedbackPage),
   },
 
   // Existing Project Workflow
   {
     path: '/existing/analyze',
-    element: <AnalysisPage />,
+    element: withSuspense(AnalysisPage),
   },
   {
     path: '/existing/sections',
-    element: <MappingPage />,
+    element: withSuspense(MappingPage),
+  },
+  {
+    path: '/existing/specs',
+    element: withSuspense(SpecsPage),
+  },
+  {
+    path: '/existing/gaps',
+    element: withSuspense(GapsPage),
+  },
+  {
+    path: '/existing/remediate',
+    element: withSuspense(RemediatePage),
+  },
+  {
+    path: '/existing/validate',
+    element: withSuspense(ValidatePage),
   },
 ])
